@@ -505,7 +505,7 @@ export default {
 }
 
 .stat-change.negative {
-  color: #dc2626;
+  color: #e11d48;
 }
 
 .change-icon {
@@ -545,7 +545,7 @@ export default {
 }
 
 /* Series colors are one-off chart colors (purple has no token); kept as literals */
-.legend-dot.procurement { background: #3b82f6; }
+.legend-dot.procurement { background: #7c6cf6; }
 .legend-dot.operational { background: #8b5cf6; }
 .legend-dot.labor { background: #10b981; }
 .legend-dot.overhead { background: #f59e0b; }
@@ -568,7 +568,7 @@ export default {
 }
 
 .profit-card {
-  border-left: 4px solid #3b82f6;
+  border-left: 4px solid #7c6cf6;
 }
 
 .stat-meta {
@@ -689,7 +689,7 @@ export default {
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
-.bar-segment.procurement { background: #3b82f6; }
+.bar-segment.procurement { background: #7c6cf6; }
 .bar-segment.operational { background: #8b5cf6; }
 .bar-segment.labor { background: #10b981; }
 .bar-segment.overhead { background: #f59e0b; }
@@ -756,7 +756,7 @@ export default {
 
 .category-bar {
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6 0%, var(--color-accent) 100%);
+  background: linear-gradient(90deg, #7c6cf6 0%, var(--color-accent) 100%);
   border-radius: var(--space-1);
   transition: width 0.6s ease;
 }
@@ -780,7 +780,7 @@ export default {
 }
 
 .change.negative {
-  color: #dc2626;
+  color: #e11d48;
 }
 
 .transactions-card {

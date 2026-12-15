@@ -181,12 +181,12 @@ export default {
 
       // If change is within ±2%, consider it stable and show blue
       if (changePercent <= 2) {
-        return '#3b82f6' // Blue for stable
+        return '#7c6cf6' // Blue for stable
       }
 
       if (change > 0) return '#10b981' // Green for increasing
-      if (change < 0) return '#ef4444' // Red for decreasing
-      return '#3b82f6' // Blue for no change
+      if (change < 0) return '#f43f5e' // Red for decreasing
+      return '#7c6cf6' // Blue for no change
     }
 
     const translatePeriod = (period) => {
@@ -251,7 +251,7 @@ export default {
 }
 
 .stable-card {
-  border-left: 4px solid #3b82f6;
+  border-left: 4px solid #7c6cf6;
 }
 
 .decreasing-card {
@@ -285,13 +285,13 @@ export default {
 }
 
 .stable-card .trend-icon {
-  background: #dbeafe;
+  background: #e0e7ff;
   color: var(--color-accent);
 }
 
 .decreasing-card .trend-icon {
   background: #fee2e2;
-  color: #dc2626;
+  color: #e11d48;
 }
 
 .trend-label {
@@ -357,7 +357,7 @@ export default {
 }
 
 .decreasing-card .item-change {
-  color: #dc2626;
+  color: #e11d48;
 }
 
 .item-change.neutral {

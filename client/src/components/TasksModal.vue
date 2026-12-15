@@ -472,7 +472,7 @@ label {
 }
 
 .task-item.priority-high {
-  border-left: 4px solid #dc2626;
+  border-left: 4px solid #e11d48;
 }
 
 .task-item.priority-medium {
@@ -544,7 +544,7 @@ label {
 }
 
 .task-delete-btn:hover {
-  background: #dc2626;
+  background: #e11d48;
   transform: scale(1.1);
 }
 
@@ -575,7 +575,7 @@ label {
 
 .priority-badge.low {
   background: rgba(37, 99, 235, 0.1);
-  color: #1e40af;
+  color: #3730a3;
 }
 
 .task-due-date {
@@ -610,7 +610,7 @@ label {
 
 .status-badge.upcoming {
   background: rgba(37, 99, 235, 0.1);
-  color: #1e40af;
+  color: #3730a3;
 }
 
 .status-badge.completed {

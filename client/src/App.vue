@@ -119,14 +119,15 @@ export default {
     const apiTasks = ref([])
 
     // Sidebar navigation (stroke icon paths on a 24x24 viewBox).
-    // Labels keep the original i18n keys; 'Reports' was hardcoded before and stays so.
+    // Labels are i18n keys resolved in the template via t().
     const navItems = [
       { to: '/', labelKey: 'nav.overview', paths: ['M4 4h7v7H4z', 'M13 4h7v7h-7z', 'M4 13h7v7H4z', 'M13 13h7v7h-7z'] },
       { to: '/inventory', labelKey: 'nav.inventory', paths: ['M21 8l-9-5-9 5 9 5 9-5z', 'M3 8v8l9 5 9-5V8', 'M12 13v8'] },
       { to: '/orders', labelKey: 'nav.orders', paths: ['M8 6h13M8 12h13M8 18h13', 'M3 6h.01M3 12h.01M3 18h.01'] },
       { to: '/spending', labelKey: 'nav.finance', paths: ['M3 7h18v12H3z', 'M3 7l2-3h14l2 3', 'M16 13h2'] },
       { to: '/demand', labelKey: 'nav.demandForecast', paths: ['M3 17l6-6 4 4 8-8', 'M15 7h6v6'] },
-      { to: '/reports', label: 'Reports', paths: ['M7 3h8l4 4v14H7z', 'M15 3v4h4', 'M10 12h6M10 16h6'] }
+      { to: '/backlog', labelKey: 'nav.backlog', paths: ['M12 8v5l3 2', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'] },
+      { to: '/reports', labelKey: 'nav.reports', paths: ['M7 3h8l4 4v14H7z', 'M15 3v4h4', 'M10 12h6M10 16h6'] }
     ]
 
     // Mobile drawer state
@@ -286,18 +287,18 @@ export default {
 <style>
 :root {
   /* Colors (all already present in the app) */
-  --color-bg: #f8fafc;
+  --color-bg: #f6f7fb;
   --color-surface: #ffffff;
-  --color-border: #e2e8f0;
+  --color-border: #e6e8f2;
   --color-border-strong: #cbd5e1;
-  --color-text: #0f172a;
+  --color-text: #0b1020;
   --color-text-muted: #64748b;
   --color-text-subtle: #94a3b8;
-  --color-accent: #2563eb;
-  --color-accent-soft: #eff6ff;
+  --color-accent: #5b5bf0;
+  --color-accent-soft: #eef0ff;
   --color-success: #10b981;
   --color-warning: #f59e0b;
-  --color-danger: #ef4444;
+  --color-danger: #f43f5e;
 
   /* Spacing (4px base) */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;
@@ -305,9 +306,9 @@ export default {
 
   /* Radius and elevation */
   --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --shadow-sm: 0 1px 2px rgba(11, 16, 32, 0.06);
+  --shadow-md: 0 4px 12px rgba(11, 16, 32, 0.08);
+  --shadow-lg: 0 12px 32px rgba(11, 16, 32, 0.14);
 
   /* Typography */
   --text-xs: 12px; --text-sm: 13px; --text-base: 14px;
@@ -328,7 +329,7 @@ export default {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background: var(--color-bg);
   color: #1e293b;
   -webkit-font-smoothing: antialiased;
@@ -367,7 +368,11 @@ body {
 .brand-name {
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--color-text);
+  /* Gradient text for a more distinctive brand mark */
+  background: linear-gradient(135deg, #5b5bf0, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   letter-spacing: -0.025em;
 }
 
@@ -405,9 +410,11 @@ body {
 
 /* exact-active so '/' (Overview) is not highlighted on every route */
 .nav-item.router-link-exact-active {
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
+  /* Vivid gradient pill for the active route */
+  background: linear-gradient(135deg, #5b5bf0 0%, #a855f7 100%);
+  color: #ffffff;
   font-weight: var(--weight-semibold);
+  box-shadow: 0 4px 12px rgba(91, 91, 240, 0.35);
 }
 
 .nav-item:focus-visible,
@@ -489,7 +496,7 @@ body {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.4);
+    background: rgba(11, 16, 32, 0.4);
     z-index: 150;
   }
 
@@ -711,7 +718,7 @@ body {
 .page-header h2 {
   font-size: 1.875rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0b1020;
   margin-bottom: 0.375rem;
   letter-spacing: -0.025em;
 }
@@ -754,7 +761,7 @@ body {
 .stat-value {
   font-size: 2.25rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0b1020;
   letter-spacing: -0.025em;
 }
 
@@ -767,11 +774,11 @@ body {
 }
 
 .stat-card.danger .stat-value {
-  color: #dc2626;
+  color: #e11d48;
 }
 
 .stat-card.info .stat-value {
-  color: #2563eb;
+  color: #5b5bf0;
 }
 
 .card {
@@ -789,13 +796,13 @@ body {
   align-items: center;
   margin-bottom: 1rem;
   padding-bottom: 0.875rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e6e8f2;
 }
 
 .card-title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #0b1020;
   letter-spacing: -0.025em;
 }
 
@@ -809,9 +816,9 @@ table {
 }
 
 thead {
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  background: #f6f7fb;
+  border-top: 1px solid #e6e8f2;
+  border-bottom: 1px solid #e6e8f2;
 }
 
 th {
@@ -836,7 +843,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background: #f8fafc;
+  background: #f6f7fb;
 }
 
 .badge {
@@ -865,8 +872,8 @@ tbody tr:hover {
 }
 
 .badge.info {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #e0e7ff;
+  color: #3730a3;
 }
 
 .badge.increasing {
@@ -895,8 +902,8 @@ tbody tr:hover {
 }
 
 .badge.low {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #e0e7ff;
+  color: #3730a3;
 }
 
 .loading {

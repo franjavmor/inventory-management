@@ -209,7 +209,7 @@ const formatDate = (dateString) => {
 .shortage-icon {
   width: 64px;
   height: 64px;
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
   border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
@@ -259,7 +259,7 @@ const formatDate = (dateString) => {
 
 .priority-badge.low {
   background: rgba(37, 99, 235, 0.1);
-  color: #1e40af;
+  color: #3730a3;
 }
 
 .shortage-summary {
@@ -301,7 +301,7 @@ const formatDate = (dateString) => {
 }
 
 .summary-card.danger .summary-value {
-  color: #dc2626;
+  color: #e11d48;
 }
 
 .summary-card.warning .summary-value {
