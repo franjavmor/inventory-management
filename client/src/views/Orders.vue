@@ -176,6 +176,14 @@ export default {
 .orders-table {
   table-layout: fixed;
   width: 100%;
+  /* Sum of column widths: wider than the content column on narrow screens, so
+     .table-container scrolls instead of the page */
+  min-width: 1040px;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: var(--space-3) var(--space-4);
 }
 
 /* Column widths */
@@ -201,6 +209,9 @@ export default {
 
 .col-value {
   width: 120px;
+  /* Numeric column: right-aligned, tabular numerals */
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Items details styling */
@@ -210,8 +221,8 @@ export default {
 
 .items-summary {
   cursor: pointer;
-  color: #3b82f6;
-  font-weight: 500;
+  color: var(--color-accent);
+  font-weight: var(--weight-medium);
   list-style: none;
   user-select: none;
   display: inline-block;
@@ -224,8 +235,8 @@ export default {
 .items-summary::before {
   content: '▶';
   display: inline-block;
-  margin-right: 0.375rem;
-  font-size: 0.75rem;
+  margin-right: var(--space-2);
+  font-size: var(--text-xs);
   transition: transform 0.2s;
 }
 
@@ -234,8 +245,13 @@ export default {
 }
 
 .items-summary:hover {
-  color: #2563eb;
   text-decoration: underline;
+}
+
+.items-summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 /* Dropdown container */
@@ -243,12 +259,12 @@ export default {
   position: absolute;
   top: 100%;
   left: 0;
-  margin-top: 0.5rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  padding: 0.75rem;
+  margin-top: var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-3);
   z-index: 10;
   min-width: 300px;
   max-width: 400px;
@@ -257,9 +273,9 @@ export default {
 .item-entry {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.5rem;
-  border-bottom: 1px solid #f1f5f9;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .item-entry:last-child {
@@ -267,13 +283,13 @@ export default {
 }
 
 .item-name {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #0f172a;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
 }
 
 .item-meta {
-  font-size: 0.813rem;
-  color: #64748b;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 </style>
