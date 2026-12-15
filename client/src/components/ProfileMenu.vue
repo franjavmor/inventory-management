@@ -267,7 +267,7 @@ const handleLogout = () => {
   font-family: inherit;
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
-  color: #334155;
+  color: var(--color-text-body);
 }
 
 .dropdown-item:hover {
@@ -280,15 +280,15 @@ const handleLogout = () => {
 }
 
 .dropdown-item.logout {
-  color: #dc2626;
+  color: var(--color-danger-fg);
 }
 
 .dropdown-item.logout svg {
-  color: #dc2626;
+  color: var(--color-danger-fg);
 }
 
 .dropdown-item.logout:hover {
-  background: #fef2f2;
+  background: var(--color-danger-tint);
 }
 
 .task-badge {
