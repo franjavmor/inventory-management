@@ -209,7 +209,7 @@ const formatDate = (dateString) => {
 .shortage-icon {
   width: 64px;
   height: 64px;
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
   border-radius: var(--radius-lg);
   display: flex;
   align-items: center;

@@ -234,7 +234,7 @@ const close = () => {
 }
 
 .summary-card.total {
-  background: linear-gradient(135deg, #3b82f6 0%, var(--color-accent) 100%);
+  background: linear-gradient(135deg, #7c6cf6 0%, var(--color-accent) 100%);
   color: white;
 }
 
@@ -302,7 +302,7 @@ const close = () => {
 }
 
 .cost-item.procurement .cost-icon {
-  background: #3b82f6;
+  background: #7c6cf6;
   color: white;
 }
 

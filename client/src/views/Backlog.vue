@@ -1,75 +1,73 @@
 <template>
   <div class="backlog">
     <div class="page-header">
-      <h2>Backlog Management</h2>
-      <p>Track and resolve inventory shortages</p>
+      <h2>{{ t('backlog.title') }}</h2>
+      <p>{{ t('backlog.description') }}</p>
     </div>
 
-    <div v-if="loading" class="loading">Loading backlog...</div>
+    <div v-if="loading" class="loading">{{ t('backlog.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
       <div class="stats-grid">
         <div class="stat-card danger">
-          <div class="stat-label">High Priority</div>
-          <div class="stat-value">{{ getBacklogByPriority('high').length }}</div>
+          <div class="stat-label">{{ t('backlog.stats.high') }}</div>
+          <div class="stat-value">{{ priorityCounts.high }}</div>
         </div>
         <div class="stat-card warning">
-          <div class="stat-label">Medium Priority</div>
-          <div class="stat-value">{{ getBacklogByPriority('medium').length }}</div>
+          <div class="stat-label">{{ t('backlog.stats.medium') }}</div>
+          <div class="stat-value">{{ priorityCounts.medium }}</div>
         </div>
         <div class="stat-card info">
-          <div class="stat-label">Low Priority</div>
-          <div class="stat-value">{{ getBacklogByPriority('low').length }}</div>
+          <div class="stat-label">{{ t('backlog.stats.low') }}</div>
+          <div class="stat-value">{{ priorityCounts.low }}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Total Backlog Items</div>
-          <div class="stat-value">{{ backlogItems.length }}</div>
+          <div class="stat-label">{{ t('backlog.stats.total') }}</div>
+          <div class="stat-value">{{ backlogRows.length }}</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">Backlog Items</h3>
+          <h3 class="card-title">{{ t('backlog.itemsTitle') }}</h3>
         </div>
-        <div v-if="backlogItems.length === 0" class="backlog-empty">
-          <p>
-            ✓ No backlog items - all orders can be fulfilled!
-          </p>
+        <div v-if="backlogRows.length === 0" class="backlog-empty" role="status" aria-live="polite">
+          <p>{{ t('backlog.empty') }}</p>
         </div>
         <div v-else class="table-container">
           <table>
             <thead>
               <tr>
-                <th>Order ID</th>
-                <th>SKU</th>
-                <th>Item Name</th>
-                <th class="num">Quantity Needed</th>
-                <th class="num">Quantity Available</th>
-                <th class="num">Shortage</th>
-                <th class="num">Days Delayed</th>
-                <th>Priority</th>
+                <th>{{ t('backlog.table.orderId') }}</th>
+                <th>{{ t('backlog.table.sku') }}</th>
+                <th>{{ t('backlog.table.itemName') }}</th>
+                <th class="num">{{ t('backlog.table.quantityNeeded') }}</th>
+                <th class="num">{{ t('backlog.table.quantityAvailable') }}</th>
+                <th class="num">{{ t('backlog.table.shortage') }}</th>
+                <th class="num">{{ t('backlog.table.daysDelayed') }}</th>
+                <th>{{ t('backlog.table.priority') }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="item in backlogItems" :key="item.id">
+              <tr v-for="item in backlogRows" :key="item.id">
                 <td><strong>{{ item.order_id }}</strong></td>
                 <td><strong>{{ item.item_sku }}</strong></td>
-                <td>{{ item.item_name }}</td>
+                <td>{{ translateProductName(item.item_name) }}</td>
                 <td class="num">{{ item.quantity_needed }}</td>
                 <td class="num">{{ item.quantity_available }}</td>
                 <td class="num">
                   <span class="badge danger">
-                    {{ item.quantity_needed - item.quantity_available }} units short
+                    {{ t('backlog.unitsShort', { count: item.shortage }) }}
                   </span>
                 </td>
                 <td class="num">
-                  <span :style="{ color: item.days_delayed > 7 ? '#ef4444' : '#f59e0b' }">
-                    {{ item.days_delayed }} days
+                  <span :class="item.days_delayed > 7 ? 'delay-severe' : 'delay-moderate'">
+                    {{ t('backlog.daysCount', { count: item.days_delayed }) }}
                   </span>
                 </td>
                 <td>
                   <span :class="['badge', item.priority]">
-                    {{ item.priority }}
+                    {{ t(`priority.${item.priority}`) }}
                   </span>
                 </td>
               </tr>
@@ -85,10 +83,12 @@
 import { ref, onMounted, watch, computed } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
+import { useI18n } from '../composables/useI18n'
 
 export default {
   name: 'Backlog',
   setup() {
+    const { t, translateProductName } = useI18n()
     const loading = ref(true)
     const error = ref(null)
     const allBacklogItems = ref([])
@@ -97,20 +97,47 @@ export default {
     // Use shared filters
     const { selectedLocation, selectedCategory, getCurrentFilters } = useFilters()
 
-    // Filter backlog based on inventory filters
+    // SKUs of inventory matching the current warehouse/category filters (built once per data change)
+    const validSkus = computed(() => new Set(inventoryItems.value.map(item => item.sku)))
+
+    // Backlog has no month/status dimension, so only warehouse (selectedLocation) and
+    // category apply. With both set to 'all' nothing is filtered, so every backlog item
+    // is shown (even one whose SKU is absent from inventory). Otherwise an item is kept
+    // only if its SKU is in the filtered inventory; an empty inventory result therefore
+    // yields zero items (empty Set), never the full list.
     const backlogItems = computed(() => {
       if (selectedLocation.value === 'all' && selectedCategory.value === 'all') {
         return allBacklogItems.value
       }
-
-      // Get SKUs of items that match the filters
-      const validSkus = new Set(inventoryItems.value.map(item => item.sku))
-      return allBacklogItems.value.filter(b => validSkus.has(b.item_sku))
+      return allBacklogItems.value.filter(b => validSkus.value.has(b.item_sku))
     })
 
+    // Rows with shortage computed once; clamped so over-stocked data never shows negative units
+    const backlogRows = computed(() =>
+      backlogItems.value.map(item => ({
+        ...item,
+        shortage: Math.max(0, item.quantity_needed - item.quantity_available)
+      }))
+    )
+
+    // Single pass instead of three filter calls per render
+    const priorityCounts = computed(() => {
+      const counts = { high: 0, medium: 0, low: 0 }
+      for (const item of backlogItems.value) {
+        if (item.priority in counts) counts[item.priority]++
+      }
+      return counts
+    })
+
+    // Incremented per request; only the latest request may write state or clear loading,
+    // so slow responses from an older filter selection are ignored.
+    let requestId = 0
+
     const loadBacklog = async () => {
+      const currentRequest = ++requestId
+      loading.value = true
+      error.value = null // clear a previous failure so a retry can recover
       try {
-        loading.value = true
         const filters = getCurrentFilters()
 
         const [backlogData, inventoryData] = await Promise.all([
@@ -120,21 +147,19 @@ export default {
             category: filters.category
           })
         ])
-
+        if (currentRequest !== requestId) return
         allBacklogItems.value = backlogData
         inventoryItems.value = inventoryData
       } catch (err) {
-        error.value = 'Failed to load backlog: ' + err.message
+        if (currentRequest !== requestId) return
+        error.value = t('backlog.loadError', { message: err.message })
       } finally {
-        loading.value = false
+        // Stale requests must not flip loading off while a newer one is in flight
+        if (currentRequest === requestId) loading.value = false
       }
     }
 
-    const getBacklogByPriority = (priority) => {
-      return backlogItems.value.filter(item => item.priority === priority)
-    }
-
-    // Watch for filter changes and reload data
+    // Only warehouse and category are watched: backlog has no period/status filters
     watch([selectedLocation, selectedCategory], () => {
       loadBacklog()
     })
@@ -142,10 +167,12 @@ export default {
     onMounted(loadBacklog)
 
     return {
+      t,
+      translateProductName,
       loading,
       error,
-      backlogItems,
-      getBacklogByPriority
+      backlogRows,
+      priorityCounts
     }
   }
 }
@@ -162,6 +189,15 @@ export default {
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   color: var(--color-success);
+}
+
+/* Days delayed severity (replaces inline hex colors; uses design tokens) */
+.delay-severe {
+  color: var(--color-danger);
+}
+
+.delay-moderate {
+  color: var(--color-warning);
 }
 
 /* Numeric columns: right-aligned with tabular numerals (class only; data untouched) */

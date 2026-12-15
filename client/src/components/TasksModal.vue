@@ -472,7 +472,7 @@ label {
 }
 
 .task-item.priority-high {
-  border-left: 4px solid #dc2626;
+  border-left: 4px solid #e11d48;
 }
 
 .task-item.priority-medium {
@@ -544,7 +544,7 @@ label {
 }
 
 .task-delete-btn:hover {
-  background: #dc2626;
+  background: #e11d48;
   transform: scale(1.1);
 }
 
