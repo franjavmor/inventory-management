@@ -256,17 +256,17 @@ const getStockBadgeClass = (stockLevel) => {
 
 .stock-badge.success {
   background: rgba(16, 185, 129, 0.14);
-  color: #065f46;
+  color: var(--color-success-on-soft);
 }
 
 .stock-badge.warning {
   background: rgba(245, 158, 11, 0.16);
-  color: #92400e;
+  color: var(--color-warning-on-soft);
 }
 
 .stock-badge.danger {
   background: rgba(239, 68, 68, 0.12);
-  color: #991b1b;
+  color: var(--color-danger-on-soft);
 }
 
 .info-grid {

@@ -8,6 +8,10 @@ import Demand from './views/Demand.vue'
 import Spending from './views/Spending.vue'
 import Reports from './views/Reports.vue'
 import Backlog from './views/Backlog.vue'
+import { initTheme } from './composables/useTheme'
+
+// Apply saved theme before mount to avoid a flash of the wrong palette
+initTheme()
 
 const router = createRouter({
   history: createWebHistory(),

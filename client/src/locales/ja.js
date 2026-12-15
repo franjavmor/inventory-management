@@ -76,6 +76,14 @@ export default {
     daysCount: '{count}日'
   },
 
+  // Theme toggle
+  theme: {
+    switchToDark: 'ダークモードに切り替える',
+    switchToLight: 'ライトモードに切り替える',
+    dark: 'ダークモード',
+    light: 'ライトモード'
+  },
+
   // Dashboard
   dashboard: {
     title: '概要',

@@ -40,6 +40,7 @@
       </nav>
 
       <div class="sidebar-footer">
+        <ThemeToggle />
         <LanguageSwitcher />
         <ProfileMenu
           @show-profile-details="showProfileDetails = true"
@@ -101,6 +102,7 @@ import ProfileMenu from './components/ProfileMenu.vue'
 import ProfileDetailsModal from './components/ProfileDetailsModal.vue'
 import TasksModal from './components/TasksModal.vue'
 import LanguageSwitcher from './components/LanguageSwitcher.vue'
+import ThemeToggle from './components/ThemeToggle.vue'
 
 export default {
   name: 'App',
@@ -109,7 +111,8 @@ export default {
     ProfileMenu,
     ProfileDetailsModal,
     TasksModal,
-    LanguageSwitcher
+    LanguageSwitcher,
+    ThemeToggle
   },
   setup() {
     const { currentUser } = useAuth()
@@ -296,9 +299,27 @@ export default {
   --color-text-subtle: #94a3b8;
   --color-accent: #5b5bf0;
   --color-accent-soft: #eef0ff;
+  --color-accent-2: #a855f7; /* gradient partner for accent */
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-danger: #f43f5e;
+
+  /* Extra surfaces/text shades (values match the original hardcoded colors) */
+  --color-surface-sunken: #f1f5f9;
+  --color-text-body: #334155;
+  --color-text-secondary: #475569;
+
+  /* Status tints: *-soft = badge background, *-on-soft = text on it,
+     *-tint = pale panel background, *-border = panel outline, *-fg = text on surface */
+  --color-success-soft: #d1fae5; --color-success-on-soft: #065f46; --color-success-tint: #f0fdf4;
+  --color-success-border: #a7f3d0; --color-success-border-strong: #86efac; --color-success-fg: #059669; --color-positive-fg: #16a34a;
+  --color-warning-soft: #fed7aa; --color-warning-on-soft: #92400e; --color-warning-tint: #fffbeb;
+  --color-warning-border: #fed7aa; --color-warning-border-strong: #fcd34d; --color-warning-fg: #ea580c;
+  --color-danger-soft: #fecaca; --color-danger-softer: #fee2e2; --color-danger-on-soft: #991b1b; --color-danger-tint: #fef2f2;
+  --color-danger-border: #fecaca; --color-danger-fg: #e11d48;
+  --color-info-soft: #e0e7ff; --color-info-on-soft: #3730a3; --color-info-border: #c7d2fe; --color-info-border-strong: #a5b4fc;
+  --color-indigo-soft: #e0e7ff; --color-indigo-on-soft: #3730a3;
+  --color-purple-tint: #f5f3ff; --color-purple-border: #c4b5fd;
 
   /* Spacing (4px base) */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;
@@ -322,6 +343,43 @@ export default {
   --transition-fast: 120ms ease;
 }
 
+/* Dark theme: overrides tokens only. Set via document.documentElement.dataset.theme
+   (see composables/useTheme.js). Pale light tints are swapped for deep, low-chroma
+   tints and the paired *-on-soft text for light shades to keep contrast. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0b1020;
+  --color-surface: #141a30;
+  --color-border: #262e4d;
+  --color-border-strong: #475569;
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #64748b;
+  --color-accent: #818cf8;
+  --color-accent-soft: rgba(129, 140, 248, 0.18);
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #fb7185;
+
+  --color-surface-sunken: #273449;
+  --color-text-body: #cbd5e1;
+  --color-text-secondary: #94a3b8;
+
+  --color-success-soft: rgba(16, 185, 129, 0.2); --color-success-on-soft: #6ee7b7; --color-success-tint: rgba(16, 185, 129, 0.1);
+  --color-success-border: #065f46; --color-success-border-strong: #047857; --color-success-fg: #34d399; --color-positive-fg: #4ade80;
+  --color-warning-soft: rgba(245, 158, 11, 0.2); --color-warning-on-soft: #fcd34d; --color-warning-tint: rgba(245, 158, 11, 0.1);
+  --color-warning-border: #78350f; --color-warning-border-strong: #92400e; --color-warning-fg: #fb923c;
+  --color-danger-soft: rgba(239, 68, 68, 0.22); --color-danger-softer: rgba(239, 68, 68, 0.18); --color-danger-on-soft: #fca5a5; --color-danger-tint: rgba(239, 68, 68, 0.1);
+  --color-danger-border: #7f1d1d; --color-danger-fg: #f87171;
+  --color-info-soft: rgba(99, 102, 241, 0.22); --color-info-on-soft: #a5b4fc; --color-info-border: #3730a3; --color-info-border-strong: #4f46e5;
+  --color-indigo-soft: rgba(99, 102, 241, 0.22); --color-indigo-on-soft: #a5b4fc;
+  --color-purple-tint: rgba(139, 92, 246, 0.1); --color-purple-border: #5b21b6;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -331,7 +389,7 @@ export default {
 body {
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background: var(--color-bg);
-  color: #1e293b;
+  color: var(--color-text-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -404,7 +462,7 @@ body {
 }
 
 .nav-item:hover {
-  background: #f1f5f9;
+  background: var(--color-surface-sunken);
   color: var(--color-text);
 }
 
@@ -582,7 +640,7 @@ body {
 }
 
 .collapse-toggle:hover {
-  background: #f1f5f9;
+  background: var(--color-surface-sunken);
   color: var(--color-text);
 }
 
@@ -669,11 +727,13 @@ body {
 /* Footer controls: component styles are scoped (specificity 0,2,0 with the
    data attribute), so these use an extra ancestor class plus the component's
    own class to win without !important. */
+.sidebar-collapsed .sidebar-footer .theme-toggle,
 .sidebar-collapsed .sidebar-footer .language-switcher,
 .sidebar-collapsed .sidebar-footer .profile-menu {
   width: 40px;
 }
 
+.sidebar-collapsed .sidebar-footer .theme-toggle,
 .sidebar-collapsed .sidebar-footer .language-button,
 .sidebar-collapsed .sidebar-footer .profile-button {
   width: 40px;
@@ -683,6 +743,7 @@ body {
   gap: 0;
 }
 
+.sidebar-collapsed .theme-toggle .theme-label,
 .sidebar-collapsed .language-label,
 .sidebar-collapsed .profile-name,
 .sidebar-collapsed .profile-button .chevron,
@@ -718,13 +779,13 @@ body {
 .page-header h2 {
   font-size: 1.875rem;
   font-weight: 700;
-  color: #0b1020;
+  color: var(--color-text);
   margin-bottom: 0.375rem;
   letter-spacing: -0.025em;
 }
 
 .page-header p {
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 0.938rem;
 }
 
@@ -750,7 +811,7 @@ body {
 }
 
 .stat-label {
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 0.875rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -761,24 +822,24 @@ body {
 .stat-value {
   font-size: 2.25rem;
   font-weight: 700;
-  color: #0b1020;
+  color: var(--color-text);
   letter-spacing: -0.025em;
 }
 
 .stat-card.warning .stat-value {
-  color: #ea580c;
+  color: var(--color-warning-fg);
 }
 
 .stat-card.success .stat-value {
-  color: #059669;
+  color: var(--color-success-fg);
 }
 
 .stat-card.danger .stat-value {
-  color: #e11d48;
+  color: var(--color-danger-fg);
 }
 
 .stat-card.info .stat-value {
-  color: #5b5bf0;
+  color: var(--color-accent);
 }
 
 .card {
@@ -796,13 +857,13 @@ body {
   align-items: center;
   margin-bottom: 1rem;
   padding-bottom: 0.875rem;
-  border-bottom: 1px solid #e6e8f2;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .card-title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #0b1020;
+  color: var(--color-text);
   letter-spacing: -0.025em;
 }
 
@@ -816,16 +877,16 @@ table {
 }
 
 thead {
-  background: #f6f7fb;
-  border-top: 1px solid #e6e8f2;
-  border-bottom: 1px solid #e6e8f2;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 th {
   text-align: left;
   padding: 0.5rem 0.75rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--color-text-secondary);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -833,8 +894,8 @@ th {
 
 td {
   padding: 0.5rem 0.75rem;
-  border-top: 1px solid #f1f5f9;
-  color: #334155;
+  border-top: 1px solid var(--color-surface-sunken);
+  color: var(--color-text-body);
   font-size: 0.875rem;
 }
 
@@ -843,7 +904,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background: #f6f7fb;
+  background: var(--color-bg);
 }
 
 .badge {
@@ -857,66 +918,66 @@ tbody tr:hover {
 }
 
 .badge.success {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--color-success-soft);
+  color: var(--color-success-on-soft);
 }
 
 .badge.warning {
-  background: #fed7aa;
-  color: #92400e;
+  background: var(--color-warning-soft);
+  color: var(--color-warning-on-soft);
 }
 
 .badge.danger {
-  background: #fecaca;
-  color: #991b1b;
+  background: var(--color-danger-soft);
+  color: var(--color-danger-on-soft);
 }
 
 .badge.info {
-  background: #e0e7ff;
-  color: #3730a3;
+  background: var(--color-info-soft);
+  color: var(--color-info-on-soft);
 }
 
 .badge.increasing {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--color-success-soft);
+  color: var(--color-success-on-soft);
 }
 
 .badge.decreasing {
-  background: #fecaca;
-  color: #991b1b;
+  background: var(--color-danger-soft);
+  color: var(--color-danger-on-soft);
 }
 
 .badge.stable {
-  background: #e0e7ff;
-  color: #3730a3;
+  background: var(--color-indigo-soft);
+  color: var(--color-indigo-on-soft);
 }
 
 .badge.high {
-  background: #fecaca;
-  color: #991b1b;
+  background: var(--color-danger-soft);
+  color: var(--color-danger-on-soft);
 }
 
 .badge.medium {
-  background: #fed7aa;
-  color: #92400e;
+  background: var(--color-warning-soft);
+  color: var(--color-warning-on-soft);
 }
 
 .badge.low {
-  background: #e0e7ff;
-  color: #3730a3;
+  background: var(--color-info-soft);
+  color: var(--color-info-on-soft);
 }
 
 .loading {
   text-align: center;
   padding: 3rem;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 0.938rem;
 }
 
 .error {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background: var(--color-danger-tint);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger-on-soft);
   padding: 1rem;
   border-radius: 8px;
   margin: 1rem 0;

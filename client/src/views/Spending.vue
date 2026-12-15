@@ -501,11 +501,11 @@ export default {
 }
 
 .stat-change.positive {
-  color: #059669;
+  color: var(--color-success-fg);
 }
 
 .stat-change.negative {
-  color: #e11d48;
+  color: var(--color-danger-fg);
 }
 
 .change-icon {
@@ -776,11 +776,11 @@ export default {
 }
 
 .change.positive {
-  color: #059669;
+  color: var(--color-success-fg);
 }
 
 .change.negative {
-  color: #e11d48;
+  color: var(--color-danger-fg);
 }
 
 .transactions-card {

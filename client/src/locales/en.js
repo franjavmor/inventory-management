@@ -76,6 +76,14 @@ export default {
     daysCount: '{count} days'
   },
 
+  // Theme toggle
+  theme: {
+    switchToDark: 'Switch to dark mode',
+    switchToLight: 'Switch to light mode',
+    dark: 'Dark mode',
+    light: 'Light mode'
+  },
+
   // Dashboard
   dashboard: {
     title: 'Overview',

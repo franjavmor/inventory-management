@@ -362,12 +362,12 @@ export default {
 }
 
 .positive-change {
-  color: #16a34a;
+  color: var(--color-positive-fg);
   font-weight: var(--weight-semibold);
 }
 
 .negative-change {
-  color: #e11d48;
+  color: var(--color-danger-fg);
   font-weight: var(--weight-semibold);
 }
 </style>
