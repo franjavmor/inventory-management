@@ -7,6 +7,10 @@ import Orders from './views/Orders.vue'
 import Demand from './views/Demand.vue'
 import Spending from './views/Spending.vue'
 import Reports from './views/Reports.vue'
+import { initTheme } from './composables/useTheme'
+
+// Apply saved theme before mount to avoid a flash of the wrong palette
+initTheme()
 
 const router = createRouter({
   history: createWebHistory(),

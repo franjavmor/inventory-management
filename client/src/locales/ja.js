@@ -12,6 +12,14 @@ export default {
     expandSidebar: 'サイドバーを展開する'
   },
 
+  // Theme toggle
+  theme: {
+    switchToDark: 'ダークモードに切り替える',
+    switchToLight: 'ライトモードに切り替える',
+    dark: 'ダークモード',
+    light: 'ライトモード'
+  },
+
   // Dashboard
   dashboard: {
     title: '概要',

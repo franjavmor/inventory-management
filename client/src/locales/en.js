@@ -12,6 +12,14 @@ export default {
     expandSidebar: 'Expand sidebar'
   },
 
+  // Theme toggle
+  theme: {
+    switchToDark: 'Switch to dark mode',
+    switchToLight: 'Switch to light mode',
+    dark: 'Dark mode',
+    light: 'Light mode'
+  },
+
   // Dashboard
   dashboard: {
     title: 'Overview',

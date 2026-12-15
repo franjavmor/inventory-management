@@ -280,18 +280,18 @@ export default {
 }
 
 .increasing-card .trend-icon {
-  background: #d1fae5;
-  color: #059669;
+  background: var(--color-success-soft);
+  color: var(--color-success-fg);
 }
 
 .stable-card .trend-icon {
-  background: #dbeafe;
+  background: var(--color-info-soft);
   color: var(--color-accent);
 }
 
 .decreasing-card .trend-icon {
-  background: #fee2e2;
-  color: #dc2626;
+  background: var(--color-danger-softer);
+  color: var(--color-danger-fg);
 }
 
 .trend-label {
@@ -349,7 +349,7 @@ export default {
 }
 
 .increasing-card .item-change {
-  color: #059669;
+  color: var(--color-success-fg);
 }
 
 .stable-card .item-change {
@@ -357,7 +357,7 @@ export default {
 }
 
 .decreasing-card .item-change {
-  color: #dc2626;
+  color: var(--color-danger-fg);
 }
 
 .item-change.neutral {

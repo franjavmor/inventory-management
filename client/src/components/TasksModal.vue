@@ -565,17 +565,17 @@ label {
 
 .priority-badge.high {
   background: rgba(239, 68, 68, 0.12);
-  color: #991b1b;
+  color: var(--color-danger-on-soft);
 }
 
 .priority-badge.medium {
   background: rgba(245, 158, 11, 0.16);
-  color: #92400e;
+  color: var(--color-warning-on-soft);
 }
 
 .priority-badge.low {
   background: rgba(37, 99, 235, 0.1);
-  color: #1e40af;
+  color: var(--color-info-on-soft);
 }
 
 .task-due-date {
@@ -600,22 +600,22 @@ label {
 
 .status-badge.overdue {
   background: rgba(239, 68, 68, 0.12);
-  color: #991b1b;
+  color: var(--color-danger-on-soft);
 }
 
 .status-badge.urgent {
   background: rgba(245, 158, 11, 0.16);
-  color: #92400e;
+  color: var(--color-warning-on-soft);
 }
 
 .status-badge.upcoming {
   background: rgba(37, 99, 235, 0.1);
-  color: #1e40af;
+  color: var(--color-info-on-soft);
 }
 
 .status-badge.completed {
   background: rgba(16, 185, 129, 0.14);
-  color: #065f46;
+  color: var(--color-success-on-soft);
 }
 
 /* Modal transitions */

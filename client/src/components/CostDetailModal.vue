@@ -265,23 +265,23 @@ const close = () => {
 }
 
 .cost-item.procurement {
-  border-color: #93c5fd;
+  border-color: var(--color-info-border-strong);
   background: var(--color-accent-soft);
 }
 
 .cost-item.operational {
-  border-color: #c4b5fd;
-  background: #f5f3ff;
+  border-color: var(--color-purple-border);
+  background: var(--color-purple-tint);
 }
 
 .cost-item.labor {
-  border-color: #86efac;
-  background: #f0fdf4;
+  border-color: var(--color-success-border-strong);
+  background: var(--color-success-tint);
 }
 
 .cost-item.overhead {
-  border-color: #fcd34d;
-  background: #fffbeb;
+  border-color: var(--color-warning-border-strong);
+  background: var(--color-warning-tint);
 }
 
 .cost-header {

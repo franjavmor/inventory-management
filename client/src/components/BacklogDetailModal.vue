@@ -249,17 +249,17 @@ const formatDate = (dateString) => {
 
 .priority-badge.high {
   background: rgba(239, 68, 68, 0.12);
-  color: #991b1b;
+  color: var(--color-danger-on-soft);
 }
 
 .priority-badge.medium {
   background: rgba(245, 158, 11, 0.16);
-  color: #92400e;
+  color: var(--color-warning-on-soft);
 }
 
 .priority-badge.low {
   background: rgba(37, 99, 235, 0.1);
-  color: #1e40af;
+  color: var(--color-info-on-soft);
 }
 
 .shortage-summary {
@@ -276,13 +276,13 @@ const formatDate = (dateString) => {
 }
 
 .summary-card.danger {
-  border-color: #fecaca;
-  background: #fef2f2;
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-tint);
 }
 
 .summary-card.warning {
-  border-color: #fed7aa;
-  background: #fffbeb;
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-tint);
 }
 
 .summary-label {
@@ -301,7 +301,7 @@ const formatDate = (dateString) => {
 }
 
 .summary-card.danger .summary-value {
-  color: #dc2626;
+  color: var(--color-danger-fg);
 }
 
 .summary-card.warning .summary-value {

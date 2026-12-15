@@ -108,7 +108,7 @@ const selectLanguage = (locale) => {
   transition: background var(--transition-fast), border-color var(--transition-fast);
   font-family: inherit;
   font-size: var(--text-base);
-  color: #334155;
+  color: var(--color-text-body);
   text-align: left;
 }
 
@@ -175,7 +175,7 @@ const selectLanguage = (locale) => {
   font-family: inherit;
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
-  color: #334155;
+  color: var(--color-text-body);
 }
 
 .dropdown-item:hover {
